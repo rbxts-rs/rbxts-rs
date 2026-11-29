@@ -407,7 +407,9 @@ still 1.100, so rbxts-rs stays on 1.100.0. The lock takes tsrs6's hashbrown 0.17
 
 Checked unchanged on tsrs6, against v0.1.5: both parity corpora (69 and 3; 590 and 15), `cargo test --workspace` (353
 tests, the watch fixtures included), the 169 `src/diagnostics` files built one at a time, and the real project's and
-the template's output trees.
+the template's output trees. Performance (the real project, Flamework off, 7 interleaved clean builds of the
+`measure` profile on each, on a loaded machine): CPU time 4.08 s against 4.05 s on tsrs4, peak memory 255 MiB on
+both.
 
 ## TypeScript 5 behaviour rbxts-rs does not reproduce
 Known, accepted differences from stock roblox-ts on TypeScript 5, each inherent to TypeScript 7. A few make a build
