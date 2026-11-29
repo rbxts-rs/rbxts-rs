@@ -46,7 +46,8 @@ and Flamework's watch behaviour, whose findings (S1, A1, …) code comments cite
 - **Consumption:** git dependencies pinned by rev in the workspace `Cargo.toml`, so a workspace that depends on
   rbxts-rs (flamework-rs) builds the same tsrs.
   - `Cargo.lock` started as a copy of tsrs's lock file, so the transitive versions are the ones tsrs tests with.
-  - Toolchain pinned to tsrs's (`rust-toolchain.toml`).
+  - Toolchain: an exact version that meets tsrs's `rust-version` (`rust-toolchain.toml`); rbxts-rs moves when tsrs
+    raises `rust-version`, not for a patch bump of tsrs's own toolchain file.
   - Allocator: mimalloc-safe, as in the tsrs CLI.
 - **Build profiles:**
   - `dev`: opt-level 3, incremental. A debug checker is unusably slow.

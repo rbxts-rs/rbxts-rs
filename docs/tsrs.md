@@ -195,8 +195,9 @@ Pin the version and update on purpose, never automatically. tsrs is pre-1.0, so 
    has made an item public already, drop that flip.
    - Push the new branch to the public fork, then switch every tsrs `rev` in `Cargo.toml` to its head (the URL stays).
    - Keep the old branch and its worktree until the update is merged, so you can roll back.
-   - If the new tsrs raises `rust-version` (its `Cargo.toml`, and the `channel` of its `rust-toolchain.toml`), move to
-     that toolchain: `channel` in `rust-toolchain.toml`, `rust-version` in `Cargo.toml` and the README's install
+   - If the new tsrs raises `rust-version` (its `Cargo.toml`), move to that toolchain (the `channel` of tsrs's
+     `rust-toolchain.toml` names a patch level; a later patch of the same minor alone is no reason to
+     move): `channel` in `rust-toolchain.toml`, `rust-version` in `Cargo.toml` and the README's install
      commands; `templates/compiler/rust-toolchain.toml` follows with the skeleton after the release tag. The exact
      version, never `stable`: the toolchain file is part of the skeleton's config hash, and a moving channel would
      change a release's bytes between builds.
@@ -388,8 +389,9 @@ The move from tsrs4 to v7.1.0-beta.tsrs6 (through tsrs5; fork branch `rbxts-fork
 in rbxts-rs's code and changed no output. tsrs's own toolchain file moved to Rust 1.100.1, but its `rust-version` is
 still 1.100, so rbxts-rs stays on 1.100.0. The lock takes tsrs6's hashbrown 0.17.2, regex 1.13.2, regex-automata
 0.4.19, regex-syntax 0.8.12 and smallvec 1.16.6. Of the 54 commits, what reaches rbxts-rs:
-- **Checker:** under the fast preset, the deepest files of the import graph stay on their importer's checker (#898),
-  which changes which checker checks a file, not what it reports; ordered mappings are indexed and required tuple
+- **Checker:** #898 keeps the deepest files of the import graph with their owner, but only in tsrs's stealing
+  type-check pass, which rbxts-rs does not use (`Program::for_each_checker_group` does not steal): the file
+  assignment, and with it `checker_index_of_file`, is unchanged. Ordered mappings are indexed and required tuple
   spreads copied in bulk (#1127, performance); no spurious TS7022 on readonly assignments through nested accesses
   (#1099); default-library member names survive a flow limit (#1125); cached diagnostics survive in split declaration
   files (#1126); two panics fixed (an optional JSDoc `this` parameter, #1090; an invalid thenable yield in an async
@@ -407,8 +409,9 @@ still 1.100, so rbxts-rs stays on 1.100.0. The lock takes tsrs6's hashbrown 0.17
 
 Checked unchanged on tsrs6, against v0.1.5: both parity corpora (69 and 3; 590 and 15), `cargo test --workspace` (353
 tests, the watch fixtures included), the 169 `src/diagnostics` files built one at a time, and the real project's and
-the template's output trees. Performance (the real project, Flamework off, 7 interleaved clean builds of the
-`measure` profile on each, on a loaded machine): CPU time 4.08 s against 4.05 s on tsrs4, peak memory 255 MiB on
+the template's output trees; with `declaration` and `declarationMap` on, the roblox-ts tests project's `.d.ts` and
+`.d.ts.map` files too. Performance (the real project, Flamework off, 7 interleaved clean builds of the `measure`
+profile on each, on a loaded machine): CPU time 4.08 s against 4.05 s on tsrs4, peak memory 255 MiB on
 both.
 
 ## TypeScript 5 behaviour rbxts-rs does not reproduce
