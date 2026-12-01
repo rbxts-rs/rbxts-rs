@@ -14,6 +14,44 @@ release step 6): clean builds (medians of 5 interleaved rounds; peak memory from
 and watch rebuilds (3 edits each of a leaf, a file no other imports, and of the most-imported file, the hub; time from
 the file write to the "Found 0 errors" line, debounce included). Default options (4 checkers).
 
+### flamework-rs v0.1.4 (rbxtsc-fw 0.1.4, on rbxts-rs v0.1.6), 2026-12-01
+
+The flamework-rs release zip's binary against stock with Flamework, the pipeline of v0.1.1 below; only the real
+project was run. Output identical to rbxtsc-fw 0.1.2. Run on a quiet machine (after a restart, no Studio, right after
+v0.1.6's run below); stock itself ran faster than for flamework-rs v0.1.2 (27.9 s against 33.6 s, a busier machine
+then).
+
+| project | build | wall | CPU | peak WS | peak commit | out files |
+| --- | --- | --- | --- | --- | --- | --- |
+| the real project (656 files) | stock, Flamework | 27.9 s (26.2-29.3) | 41.6 s | 1390 MiB | 1399 MiB | 667 |
+| the real project (656 files) | rbxtsc-fw | 1.15 s (1.14-1.68) | 3.42 s | 282 MiB | 590 MiB | 667 |
+
+| project | build | initial | leaf edit, median (range) | hub edit, median (range) |
+| --- | --- | --- | --- | --- |
+| the real project (hub: 87 importers) | stock, Flamework | 30.8 s | 2.29 s (2.29-2.32) | 13.2 s (12.2-13.9) |
+| the real project | rbxtsc-fw | 1.58 s | 214 ms (209-315) | 672 ms (656-672) |
+
+### v0.1.6 (rbxtsc 0.1.6, tsrs 7.1.0-beta.tsrs6) and v0.1.5 (tsrs 7.1.0-beta.tsrs4), 2026-12-01
+
+Both release zips' binaries, interleaved in one run against stock; the projects and stock pipelines of v0.1.1 below.
+Output identical to 0.1.4 on both projects. Run on a quiet machine (after a restart, no Studio): these rows replace
+v0.1.4's loaded ones as the current numbers. 0.1.5 and 0.1.6 are the same within the noise (0.1.5's clean-build range
+holds one slow round; CPU 2.59 s against 2.84 s the other way).
+
+| project | build | wall | CPU | peak WS | peak commit | out files |
+| --- | --- | --- | --- | --- | --- | --- |
+| the real project (656 files) | stock, no plugin | 16.1 s (15.0-17.9) | 23.7 s | 635 MiB | 626 MiB | 667 |
+| the real project (656 files) | rbxtsc 0.1.5, no plugin | 1.30 s (0.97-2.49) | 2.59 s | 255 MiB | 527 MiB | 667 |
+| the real project (656 files) | rbxtsc 0.1.6, no plugin | 1.05 s (0.99-1.13) | 2.84 s | 255 MiB | 531 MiB | 667 |
+| rbxts-rs template (3 files) | rbxtsc 0.1.5 | 127 ms (61-187) | 93 ms | 39 MiB | 113 MiB | 3 |
+| rbxts-rs template (3 files) | rbxtsc 0.1.6 | 65 ms (63-70) | 62 ms | 39 MiB | 116 MiB | 3 |
+
+| project | build | initial | leaf edit, median (range) | hub edit, median (range) |
+| --- | --- | --- | --- | --- |
+| the real project (hub: 87 importers) | stock, no plugin | 19.0 s | 2.43 s (2.34-2.48) | 9.03 s (8.11-9.42) |
+| the real project | rbxtsc 0.1.5, no plugin | 1.44 s | 197 ms (186-292) | 529 ms (509-539) |
+| the real project | rbxtsc 0.1.6, no plugin | 1.62 s | 194 ms (178-296) | 524 ms (520-599) |
+
 ### v0.1.4 (rbxtsc 0.1.4, tsrs 7.1.0-beta.tsrs3, Rust 1.100.0), 2026-11-20
 
 The release zip's binary; the projects and stock pipelines of v0.1.1 below. Output identical to 0.1.3 on both

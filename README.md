@@ -17,11 +17,11 @@ version; take a release or a rev and change what you need.
 is only the `compiler/` folder those templates copy. An existing roblox-ts project: "Upgrading a roblox-ts project to
 rbxts-rs (TypeScript 7.1)" below.
 
-**Performance** (v0.1.3, Windows x64 desktop, medians): a clean build of a real 656-file project takes 1.06 s against
-stock roblox-ts's 16.3 s, with a peak memory of 255 MiB against 626 MiB; a watch rebuild after an edit to its
-most-imported file takes 0.54 s against 10.1 s. With Flamework (`rbxtsc-fw` 0.1.2 against stock with the TS
-transformer): 1.44 s against 33.6 s, and 0.71 s against 19.5 s. Every release's tables: `bench/RESULTS.md`, "Per
-release".
+**Performance** (v0.1.6, Windows x64 desktop, medians): a clean build of a real 656-file project takes 1.05 s against
+stock roblox-ts's 16.1 s, with a peak memory of 255 MiB against 635 MiB; a watch rebuild after an edit to its
+most-imported file takes 0.52 s against 9.03 s. With Flamework (`rbxtsc-fw` 0.1.4 against stock with the TS
+transformer): 1.15 s against 27.9 s (282 MiB against 1390 MiB), and 0.67 s against 13.2 s. Every release's tables:
+`bench/RESULTS.md`, "Per release".
 
 ## Status and what it promises
 
