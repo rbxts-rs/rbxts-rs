@@ -55,8 +55,20 @@ Explorer leave under `src/` are not part of it.
 
 ## Building with Rust
 
-Building needs [rustup](https://rustup.rs) (it brings `cargo`); without it the launcher says so and exits. rustup
-installs the Rust version `rust-toolchain.toml` names by itself. The launcher then runs
+Releases ship a prebuilt binary for Windows x64 only, so on Linux and macOS (and Windows on Arm) the launcher builds
+the compiler with Rust; `RBXTSC_BUILD=1` or `--build` does it without asking, as in CI. A build needs:
+
+- [rustup](https://rustup.rs) (it brings `cargo`); without it the launcher says so and exits. rustup installs the
+  Rust version `rust-toolchain.toml` names by itself.
+- [CMake](https://cmake.org), as `cmake` on the PATH, and a C and C++ compiler, for the allocator (mimalloc, built
+  with CMake) and Luau:
+  - **Windows:** Visual Studio or its Build Tools with "Desktop development with C++" (rustup's installer offers
+    them), and CMake (`winget install Kitware.CMake`; Visual Studio's own copy is not on the PATH).
+  - **Linux:** `cmake` and `build-essential` (Debian, Ubuntu), `cmake gcc-c++` (Fedora), or the distribution's
+    equivalents.
+  - **macOS:** the Xcode Command Line Tools (`xcode-select --install`) and CMake (`brew install cmake`).
+
+The launcher then runs
 
 ```sh
 cargo build --release --locked --target-dir <OS temp>/rbxtsc-build-<hash prefix>-<launcher process id>

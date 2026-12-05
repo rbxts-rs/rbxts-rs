@@ -12,10 +12,19 @@ rbxts-rs is a base to fork, not a product: there are no support promises. It has
 version; take a release or a rev and change what you need.
 
 **Starting a new project:** [rbxts-rs/template](https://github.com/rbxts-rs/template) is a minimal game on rbxts-rs
-(TypeScript 7, Rojo) whose `compiler/` downloads the release binary; for Flamework,
-[rbxts-rs/flamework-template](https://github.com/rbxts-rs/flamework-template). `templates/compiler` in this repository
-is only the `compiler/` folder those templates copy. An existing roblox-ts project: "Upgrading a roblox-ts project to
-rbxts-rs (TypeScript 7.1)" below.
+(TypeScript 7, Rojo); for Flamework, [rbxts-rs/flamework-template](https://github.com/rbxts-rs/flamework-template).
+Their `compiler/` folder (`templates/compiler` in this repository is that folder) runs the compiler on each platform:
+
+- **Windows x64:** it downloads the release's prebuilt binary.
+- **Linux and macOS (x64 and arm64):** releases have no prebuilt binary for them, so it builds the compiler from
+  source with Rust (`RBXTSC_BUILD=1`, or `node compiler/rbxtsc.mjs --build`), a few minutes once per compiler
+  version. That needs rustup, CMake and a C and C++ compiler (`templates/compiler/README.md`, "Building with Rust").
+- **Checked so far:** on Linux x64, a clean container with only those installed builds the template's compiler from
+  source and then the project, with output identical to Windows. Linux arm64 and macOS (x64 and arm64) are
+  cross-compiled and linked here (Linux arm64 also ran, under emulation, with identical output); the macOS builds
+  have not been run on a Mac yet.
+
+An existing roblox-ts project: "Upgrading a roblox-ts project to rbxts-rs (TypeScript 7.1)" below.
 
 **Performance** (v0.1.6, Windows x64 desktop, medians): a clean build of a real 656-file project takes 1.05 s against
 stock roblox-ts's 16.1 s, with a peak memory of 255 MiB against 635 MiB; a watch rebuild after an edit to its
@@ -144,7 +153,9 @@ Invoke-WebRequest "https://github.com/rbxts-rs/rbxts-rs/releases/download/v$v/$z
 Expand-Archive $zip -DestinationPath "<tools>/rbxtsc-$v/bin"
 ```
 
-**Any platform: build a release tag with Cargo.**
+**Any platform: build a release tag with Cargo.** Linux and macOS have no prebuilt binary: build one this way, or let a
+project's `compiler/` build it (`templates/compiler/README.md`, "Building with Rust"). Besides rustup, a build needs
+CMake (`cmake` on the PATH) and a C and C++ compiler; that section lists them per platform.
 
 ```sh
 # once: the Rust version rbxts-rs pins (rust-toolchain.toml)
@@ -249,7 +260,7 @@ them). The lock check then compares rbxts-rs's crates too: git packages on both 
 ## The tsrs fork
 
 rbxts-rs builds on a fork of tsrs whose commits only make tsrs functions public (visibility flips, no behaviour
-changes), <https://github.com/rbxts-rs/tsrs> (branch `rbxts-fork-7.1.0-beta.tsrs6`), pinned by rev in the workspace `Cargo.toml`.
+changes), <https://github.com/rbxts-rs/tsrs> (branch `rbxts-fork-7.1.0-beta.tsrs9`), pinned by rev in the workspace `Cargo.toml`.
 `docs/tsrs.md` covers the fork (its branch, its flips, how to move it to a new tsrs version) and what following
 TypeScript 7.1 means for projects.
 
