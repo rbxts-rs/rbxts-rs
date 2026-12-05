@@ -415,6 +415,23 @@ the template's output trees; with `declaration` and `declarationMap` on, the rob
 profile on each, on a loaded machine): CPU time 4.08 s against 4.05 s on tsrs4, peak memory 255 MiB on
 both.
 
+### What changed with tsrs 7.1.0-beta.tsrs9
+The move from tsrs6 to v7.1.0-beta.tsrs9 (through tsrs7 and tsrs8; fork branch `rbxts-fork-7.1.0-beta.tsrs9`) needed no
+change in rbxts-rs's code and changed no output. tsrs's `rust-version` is still 1.100, so rbxts-rs stays on 1.100.0.
+The lock takes tsrs9's mimalloc-safe 0.1.71 and libmimalloc-sys2 0.1.67 (the skeleton's exact `mimalloc-safe` pin
+follows). Of the 81 commits, most are the linter, the language server and `-b` builds; what reaches rbxts-rs is checker
+performance: in-place union intersection (#1131), faster `export *` resolution (#1226, #1231) and no comparable checks
+for unequal enum members (#1136), plus two refactors (#915, #917) and a start fix for Linux arm64 kernels with a 39-bit
+address space (#1218). The module-resolution cache programs can now share (#1232, for the linter's many programs) and
+the checker-pool sizing of `-b --fast` builds (#1228, only for programs that set `ProgramOptions::build_checkers`) are
+not used: rbxts-rs builds one program per project and sets its checker count itself.
+
+Checked unchanged on tsrs9, against v0.1.6: both parity corpora (69 and 3; 590 and 15), `cargo test --workspace` (the
+watch fixtures included), the 169 `src/diagnostics` files built one at a time, the real project's and the template's
+output trees, and the roblox-ts tests project's `.d.ts` and `.d.ts.map` files with `declaration` and
+`declarationMap` on. Performance (the real project, Flamework off, 7 interleaved clean builds of the `measure`
+profile on each, on a loaded machine): CPU time 4.14 s against 4.20 s on tsrs6, peak memory 252 MiB against 254 MiB.
+
 ## TypeScript 5 behaviour rbxts-rs does not reproduce
 Known, accepted differences from stock roblox-ts on TypeScript 5, each inherent to TypeScript 7. A few make a build
 fail where stock's passes, and the entry says how to write it for both; one can change a diagnostic's text. The
