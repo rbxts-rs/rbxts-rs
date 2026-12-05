@@ -60,10 +60,10 @@ the compiler with Rust; `RBXTSC_BUILD=1` or `--build` does it without asking, as
 
 - [rustup](https://rustup.rs) (it brings `cargo`); without it the launcher says so and exits. rustup installs the
   Rust version `rust-toolchain.toml` names by itself.
-- [CMake](https://cmake.org), as `cmake` on the PATH, and a C and C++ compiler, for the allocator (mimalloc, built
-  with CMake) and Luau:
+- A C and C++ compiler, for Luau and the allocator (mimalloc), and on Linux and macOS [CMake](https://cmake.org),
+  as `cmake` on the PATH, which builds mimalloc there:
   - **Windows:** Visual Studio or its Build Tools with "Desktop development with C++" (rustup's installer offers
-    them), and CMake (`winget install Kitware.CMake`; Visual Studio's own copy is not on the PATH).
+    them). No CMake: mimalloc builds without it on Windows.
   - **Linux:** `cmake` and `build-essential` (Debian, Ubuntu), `cmake gcc-c++` (Fedora), or the distribution's
     equivalents.
   - **macOS:** the Xcode Command Line Tools (`xcode-select --install`) and CMake (`brew install cmake`).

@@ -18,7 +18,8 @@ Their `compiler/` folder (`templates/compiler` in this repository is that folder
 - **Windows x64:** it downloads the release's prebuilt binary.
 - **Linux and macOS (x64 and arm64):** releases have no prebuilt binary for them, so it builds the compiler from
   source with Rust (`RBXTSC_BUILD=1`, or `node compiler/rbxtsc.mjs --build`), a few minutes once per compiler
-  version. That needs rustup, CMake and a C and C++ compiler (`templates/compiler/README.md`, "Building with Rust").
+  version. That needs rustup, a C and C++ compiler and CMake (`templates/compiler/README.md`, "Building with
+  Rust").
 - **Checked so far:** on Linux x64, a clean container with only those installed builds the template's compiler from
   source and then the project, with output identical to Windows. Linux arm64 and macOS (x64 and arm64) are
   cross-compiled and linked here (Linux arm64 also ran, under emulation, with identical output); the macOS builds
@@ -154,8 +155,8 @@ Expand-Archive $zip -DestinationPath "<tools>/rbxtsc-$v/bin"
 ```
 
 **Any platform: build a release tag with Cargo.** Linux and macOS have no prebuilt binary: build one this way, or let a
-project's `compiler/` build it (`templates/compiler/README.md`, "Building with Rust"). Besides rustup, a build needs
-CMake (`cmake` on the PATH) and a C and C++ compiler; that section lists them per platform.
+project's `compiler/` build it (`templates/compiler/README.md`, "Building with Rust"). Besides rustup, a build needs a
+C and C++ compiler and, on Linux and macOS, CMake (`cmake` on the PATH); that section lists them per platform.
 
 ```sh
 # once: the Rust version rbxts-rs pins (rust-toolchain.toml)

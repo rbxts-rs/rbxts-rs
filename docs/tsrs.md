@@ -426,11 +426,13 @@ address space (#1218). The module-resolution cache programs can now share (#1232
 the checker-pool sizing of `-b --fast` builds (#1228, only for programs that set `ProgramOptions::build_checkers`) are
 not used: rbxts-rs builds one program per project and sets its checker count itself.
 
-Checked unchanged on tsrs9, against v0.1.6: both parity corpora (69 and 3; 590 and 15), `cargo test --workspace` (the
-watch fixtures included), the 169 `src/diagnostics` files built one at a time, the real project's and the template's
-output trees, and the roblox-ts tests project's `.d.ts` and `.d.ts.map` files with `declaration` and
-`declarationMap` on. Performance (the real project, Flamework off, 7 interleaved clean builds of the `measure`
-profile on each, on a loaded machine): CPU time 4.14 s against 4.20 s on tsrs6, peak memory 252 MiB against 254 MiB.
+Checked unchanged on tsrs9, against v0.1.6: both parity corpora (69 and 3; 590 and 15), every test binary of `cargo
+test --workspace` (the `rbxts_transform` watch tests each in their own process: run together in one, they need more
+free memory than the machine had, and v0.1.6 does the same), the 169 `src/diagnostics` files built one at a time, the
+real project's and the template's output trees, and the roblox-ts tests project's `.d.ts` and `.d.ts.map` files with
+`declaration` and `declarationMap` on. Performance (the real project, Flamework off, 7 interleaved clean builds of the
+`measure` profile on each, on a loaded machine): CPU time 4.14 s against 4.20 s on tsrs6, peak memory 252 MiB against
+254 MiB.
 
 ## TypeScript 5 behaviour rbxts-rs does not reproduce
 Known, accepted differences from stock roblox-ts on TypeScript 5, each inherent to TypeScript 7. A few make a build
